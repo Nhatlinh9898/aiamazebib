@@ -1,0 +1,82 @@
+{
+  "test_timestamp": "2026-03-29T16:45:23.224053",
+  "total_test_time": 9.18,
+  "services": {
+    "total": 5,
+    "online": 0,
+    "offline": 5,
+    "connectivity_rate": 0.0
+  },
+  "interactions": {
+    "total": 3,
+    "successful": 2,
+    "failed": 1,
+    "success_rate": 66.7
+  },
+  "overall_status": "degraded",
+  "detailed_results": {
+    "amazebid_ai_main": {
+      "service": "AmazeBid AI Main Server",
+      "url": "http://localhost:3000",
+      "status": "offline",
+      "response_time": null,
+      "endpoints": {},
+      "error": "Cannot connect to host localhost:3000 ssl:default [The remote computer refused the network connection]"
+    },
+    "amazebid_ai_v100": {
+      "service": "AmazeBid AI V100 Server",
+      "url": "http://localhost:8000",
+      "status": "offline",
+      "response_time": null,
+      "endpoints": {},
+      "error": "Cannot connect to host localhost:8000 ssl:default [The remote computer refused the network connection]"
+    },
+    "unified_api_gateway": {
+      "service": "Unified API Gateway",
+      "url": "http://localhost:9000",
+      "status": "offline",
+      "response_time": null,
+      "endpoints": {},
+      "error": "Cannot connect to host localhost:9000 ssl:default [The remote computer refused the network connection]"
+    },
+    "ecommerce_backend": {
+      "service": "E-commerce Backend",
+      "url": "http://localhost:3001",
+      "status": "offline",
+      "response_time": null,
+      "endpoints": {},
+      "error": "Cannot connect to host localhost:3001 ssl:default [The remote computer refused the network connection]"
+    },
+    "ai_system_backend": {
+      "service": "AI System Backend",
+      "url": "http://localhost:8001",
+      "status": "offline",
+      "response_time": null,
+      "endpoints": {},
+      "error": "Cannot connect to host localhost:8001 ssl:default [The remote computer refused the network connection]"
+    },
+    "interactions": {
+      "gateway_to_ai": {
+        "description": "API Gateway \u2192 AmazeBid AI",
+        "status": "error",
+        "error": "Cannot connect to host localhost:9000 ssl:default [The remote computer refused the network connection]"
+      },
+      "ai_to_ecommerce": {
+        "description": "AmazeBid AI \u2192 E-commerce",
+        "status": "success",
+        "result": {
+          "status": "error",
+          "error": "Cannot connect to host localhost:3001 ssl:default [The remote computer refused the network connection]"
+        }
+      },
+      "cross_service_data_flow": {
+        "description": "Cross-service data flow",
+        "status": "success",
+        "result": {
+          "status": "error",
+          "error": "Cannot connect to host localhost:3001 ssl:default [The remote computer refused the network connection]"
+        }
+      }
+    }
+  }
+}

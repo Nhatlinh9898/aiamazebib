@@ -1,0 +1,6 @@
+[submodule "AmazeBid"]
+	path = AmazeBid
+	url = https://github.com/Nhatlinh9898/AmazeBid.git
+[submodule "OpenSpace"]
+	path = OpenSpace
+	url = https://github.com/Nhatlinh9898/OpenSpace.git

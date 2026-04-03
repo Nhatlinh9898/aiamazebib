@@ -1,0 +1,84 @@
+{
+  "servers": {
+    "AmazeBid": {
+      "path": "AmazeBid",
+      "command": "npm run dev",
+      "port": 5173,
+      "type": "node",
+      "description": "Main AmazeBid e-commerce platform",
+      "dependencies": ["node", "npm"],
+      "health_check": "http://localhost:5173",
+      "auto_start": true,
+      "priority": 1
+    },
+    "AmazeBid-Shop-Bid": {
+      "path": "AmazeBid-Shop-Bid-liver-trim",
+      "command": "npm run dev",
+      "port": 3000,
+      "type": "node",
+      "description": "AmazeBid Shop Bid trimmed version",
+      "dependencies": ["node", "npm"],
+      "health_check": "http://localhost:3000",
+      "auto_start": true,
+      "priority": 2
+    },
+    "OpenSpace-Frontend": {
+      "path": "OpenSpace/frontend",
+      "command": "npm run dev",
+      "port": 3789,
+      "type": "node",
+      "description": "OpenSpace dashboard frontend",
+      "dependencies": ["node", "npm"],
+      "health_check": "http://localhost:3789",
+      "auto_start": true,
+      "priority": 3
+    },
+    "AI-System": {
+      "path": ".",
+      "command": "python simple_ai_server.py",
+      "port": 8001,
+      "type": "python",
+      "description": "Simple AI System server",
+      "dependencies": ["python", "flask"],
+      "health_check": "http://localhost:8001/health",
+      "auto_start": true,
+      "priority": 4
+    },
+    "OpenSpace-Core": {
+      "path": "OpenSpace",
+      "command": "python -m openspace",
+      "port": 8080,
+      "type": "python",
+      "description": "OpenSpace core system",
+      "dependencies": ["python", "openspace"],
+      "health_check": "http://localhost:8080",
+      "auto_start": false,
+      "priority": 5
+    },
+    "OpenClaw": {
+      "path": "openclaw",
+      "command": "npm run dev",
+      "port": 3000,
+      "type": "node",
+      "description": "OpenClaw AI gateway",
+      "dependencies": ["node", "npm", "pnpm", "wsl"],
+      "health_check": "http://localhost:3000",
+      "auto_start": false,
+      "priority": 6,
+      "build_required": true,
+      "build_command": "npm run build"
+    }
+  },
+  "global_settings": {
+    "startup_delay": 2,
+    "health_check_interval": 10,
+    "max_restart_attempts": 3,
+    "log_level": "info",
+    "parallel_startup": true
+  },
+  "port_mappings": {
+    "frontend_apps": [3000, 5173, 3789],
+    "backend_apis": [3001, 8001, 8080],
+    "development_tools": [9229, 9230]
+  }
+}
